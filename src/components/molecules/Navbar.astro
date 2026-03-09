@@ -1,0 +1,190 @@
+---
+import logo from '@assets/images/logo-dark.svg';
+import Button from '@components/atoms/Button.astro';
+import Container from '@components/atoms/Container.astro';
+import { Image } from 'astro:assets';
+
+const navLinks = [
+  {
+    link: '#home',
+    label: 'Home',
+  },
+  {
+    link: '#about',
+    label: 'About',
+  },
+  {
+    link: '#contact',
+    label: 'Contact',
+  },
+  {
+    link: '#blog',
+    label: 'Blog',
+  },
+  {
+    link: '#careers',
+    label: 'Careers',
+  },
+];
+---
+
+<header>
+  <Container>
+    <nav>
+      <a href="/">
+        <Image src={logo} alt="logo" />
+      </a>
+
+      <button class="nav__hamburger hamburger">
+        <img
+          class="icon-open"
+          src="/icons/icon-hamburger.svg"
+          alt="open menu"
+        />
+        <img class="icon-close" src="/icons/icon-close.svg" alt="close menu" />
+      </button>
+
+      <ul class="nav__list">
+        {
+          navLinks.map(({ label, link }) => (
+            <li class="nav__item">
+              <a href={link}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <Button class="nav__cta"> Request invite </Button>
+    </nav>
+  </Container>
+</header>
+
+<style>
+  header {
+    position: relative;
+    z-index: 30;
+    background-color: var(--color-white);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 0;
+    position: relative;
+    align-items: center;
+  }
+
+  .nav__list {
+    display: none;
+    position: absolute;
+    flex-direction: column;
+    top: 130%;
+    background-color: var(--color-white);
+    list-style: none;
+    margin: 0;
+    width: 100%;
+    padding: 3rem 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .nav__list {
+      display: flex;
+      position: relative;
+      flex-direction: row;
+      padding: 0;
+      border-radius: 0;
+      width: auto;
+      gap: 4rem;
+    }
+  }
+
+  .nav__list.is-open {
+    display: flex;
+  }
+
+  .nav__item:hover::after {
+    content: '';
+    width: 100%;
+    display: block;
+    height: 3px;
+    background-color: var(--color-green-500);
+  }
+
+  .nav__item:hover {
+    color: var(--color-blue-950);
+  }
+
+  .nav__item a {
+    color: inherit;
+  }
+
+  .hamburger {
+    background-color: var(--color-white);
+    border: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hamburger {
+      display: none;
+    }
+  }
+
+  .icon-close {
+    display: none;
+  }
+
+  .hamburger.is-open .icon-open {
+    display: none;
+  }
+  .hamburger.is-open .icon-close {
+    display: block;
+  }
+
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  body.no-scroll::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+    z-index: 20;
+  }
+
+  .nav__cta {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .nav__cta {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const menu = document.querySelector('.nav__list');
+  const navItems = document.querySelectorAll('.nav__item');
+
+  const closeMenu = () => {
+    hamburger?.classList.remove('is-open');
+    menu?.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+  };
+
+  hamburger?.addEventListener('click', () => {
+    hamburger.classList.toggle('is-open');
+    menu?.classList.toggle('is-open');
+    document.body.classList.toggle('no-scroll');
+  });
+
+  navItems.forEach((item) => {
+    item.addEventListener('click', closeMenu);
+  });
+</script>
