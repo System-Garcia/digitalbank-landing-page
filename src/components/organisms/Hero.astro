@@ -1,0 +1,55 @@
+---
+import Container from '@atoms/Container.astro';
+import Button from '@components/atoms/Button.astro';
+
+import mobileIntroHero from '@assets/images/bg-intro-mobile.svg';
+import desktopIntroHero from '@assets/images/bg-intro-desktop.svg';
+import mockupsHero from '@assets/images/image-mockups.png';
+import Image from 'astro/components/Image.astro';
+---
+
+<section class="hero">
+  <div class="hero__images">
+    <Image class="hero__bg" src={mobileIntroHero} alt="" />
+    <Image class="hero__mockups" src={mockupsHero} alt="" />
+  </div>
+
+  <Container>
+    <div class="hero__wrapper">
+      <div class="hero__content">
+        <p class="hero__title">Next generation digital banking</p>
+
+        <p class="hero__description">
+          Take you financial life online. Your Digitalbank account will be a
+          one-stop-shop for spending, saving, budgeting, investing, and much
+          more.
+        </p>
+
+        <Button> Request Invite </Button>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero__wrapper {
+    display: grid;
+  }
+
+  .hero__images {
+    position: relative;
+    aspect-ratio: 375 / 28;
+  }
+
+  .hero__bg {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+  }
+
+  .hero__mockups {
+    position: absolute;
+    object-fit: contain;
+    top: -37rem;
+  }
+</style>
